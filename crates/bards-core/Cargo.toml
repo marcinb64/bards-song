@@ -1,0 +1,25 @@
+[package]
+name = "bards-core"
+description = "Domain model and application engine. Free of IO, HTTP and audio dependencies."
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+rand.workspace = true
+thiserror.workspace = true
+# Only runtime-agnostic primitives; the caller decides where the engine runs.
+tokio = { workspace = true, default-features = false, features = ["sync", "macros"] }
+tracing.workspace = true
+unicode-normalization.workspace = true
+
+[features]
+# Test helpers for adapter crates, e.g. constructing a `PlaybackToken`.
+# Enable only from `[dev-dependencies]`.
+test-util = []
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[lints]
+workspace = true
